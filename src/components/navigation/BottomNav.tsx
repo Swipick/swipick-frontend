@@ -3,8 +3,9 @@ import { View, TouchableOpacity, Text, StyleSheet, Dimensions } from 'react-nati
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { FontAwesome, MaterialCommunityIcons, Ionicons } from '@expo/vector-icons';
 import * as Haptics from 'expo-haptics';
+import { useTranslation } from 'react-i18next';
 
-const { height: screenHeight } = Dimensions.get("window");
+const { height: screenHeight } = Dimensions.get('window');
 const isSmallScreen = screenHeight < 750;
 
 interface BottomNavProps {
@@ -26,15 +27,11 @@ export default function BottomNav({
   onNavigateToProfile,
   activeTab = 'gioca',
 }: BottomNavProps) {
+  const { t } = useTranslation();
   const insets = useSafeAreaInsets();
 
   return (
-    <View
-      style={[
-        styles.container,
-        { paddingBottom: Math.max(insets.bottom, 8) }
-      ]}
-    >
+    <View style={[styles.container, { paddingBottom: Math.max(insets.bottom, 8) }]}>
       <View style={styles.tabsContainer}>
         {/* Risultati Tab */}
         <TouchableOpacity
@@ -58,12 +55,9 @@ export default function BottomNav({
             adjustsFontSizeToFit
             minimumFontScale={0.8}
             maxFontSizeMultiplier={1.3}
-            style={[
-              styles.label,
-              activeTab === 'risultati' && styles.labelActive
-            ]}
+            style={[styles.label, activeTab === 'risultati' && styles.labelActive]}
           >
-            Risultati
+            {t('schede.risultati')}
           </Text>
         </TouchableOpacity>
 
@@ -90,12 +84,9 @@ export default function BottomNav({
             adjustsFontSizeToFit
             minimumFontScale={0.8}
             maxFontSizeMultiplier={1.3}
-            style={[
-              styles.label,
-              activeTab === 'gioca' && styles.labelActive
-            ]}
+            style={[styles.label, activeTab === 'gioca' && styles.labelActive]}
           >
-            Gioca
+            {t('schede.gioca')}
           </Text>
         </TouchableOpacity>
 
@@ -122,12 +113,9 @@ export default function BottomNav({
             adjustsFontSizeToFit
             minimumFontScale={0.8}
             maxFontSizeMultiplier={1.3}
-            style={[
-              styles.label,
-              activeTab === 'leghe' && styles.labelActive
-            ]}
+            style={[styles.label, activeTab === 'leghe' && styles.labelActive]}
           >
-            Leghe
+            {t('schede.leghe')}
           </Text>
         </TouchableOpacity>
 
@@ -153,12 +141,9 @@ export default function BottomNav({
             adjustsFontSizeToFit
             minimumFontScale={0.8}
             maxFontSizeMultiplier={1.3}
-            style={[
-              styles.label,
-              activeTab === 'profilo' && styles.labelActive
-            ]}
+            style={[styles.label, activeTab === 'profilo' && styles.labelActive]}
           >
-            Profilo
+            {t('schede.profilo')}
           </Text>
         </TouchableOpacity>
       </View>
