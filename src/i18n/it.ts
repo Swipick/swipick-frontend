@@ -157,7 +157,7 @@ export const it = {
     sfidaAmici: 'Sfida i tuoi amici',
     condividiTitolo: 'Swipick - Pronostici di calcio',
     condividiMessaggio:
-      'Ho fatto su Swipick i miei pronostici per la prossima giornata di calcio. Puoi battermi? {{url}}',
+      'Ho fatto su Swipick i miei pronostici per la prossima giornata di calcio. Puoi battermi? {{url}}\nSu Instagram: {{instagram}}',
     giorni: 'giorni',
     ore: 'ore',
     minuti: 'minuti',
@@ -196,7 +196,7 @@ export const it = {
     condividi: 'Condividi risultato',
     condividiTitolo: 'Giornata {{n}} — Swipick',
     condividiMessaggio:
-      'Ho indovinato il {{percentuale}}% delle partite della {{n}}ª giornata.\nE tu?\n\n{{url}}',
+      'Ho indovinato il {{percentuale}}% delle partite della {{n}}ª giornata.\nE tu?\n\n{{url}}\nSu Instagram: {{instagram}}',
     ospiteTitolo: 'Le tue statistiche, qui',
     ospiteMessaggio:
       'Registrati per pronosticare le partite e seguire la tua percentuale di risultati indovinati.',
@@ -424,7 +424,8 @@ export const it = {
     eliminaAccount: 'Elimina account',
     condividi: 'Condividi Swipick',
     condividiMessaggio:
-      'Gioco a Swipick: pronostici sulla Serie A con uno swipe, gratis e senza soldi veri. Sfidiamoci in una lega! {{url}}',
+      'Gioco a Swipick: pronostici sulla Serie A con uno swipe, gratis e senza soldi veri. Sfidiamoci in una lega! {{url}}\nSu Instagram: {{instagram}}',
+    instagram: 'Segui Swipick su Instagram',
     aiuto: 'Aiuto e domande frequenti',
   },
   metodi: {

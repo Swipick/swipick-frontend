@@ -18,7 +18,7 @@ import { useAuthStore } from '../../store/stores/useAuthStore';
 import { authService } from '../../services/auth/authService';
 import { profileApi } from '../../services/api/profile';
 import { describeProviders } from '../../utils/authProviders';
-import { HELP_URL, PRIVACY_URL, SWIPICK_URL, TERMS_URL } from '../../config/links';
+import { HELP_URL, INSTAGRAM_HANDLE, INSTAGRAM_URL, PRIVACY_URL, SWIPICK_URL, TERMS_URL } from '../../config/links';
 import { condividiEMisura } from '../../services/analytics/condivisione';
 import { useSpazioInBasso } from '../../utils/spazioInBasso';
 import { useTranslation } from 'react-i18next';
@@ -349,10 +349,12 @@ export default function ImpostazioniScreen({
               condividiEMisura({
                 punto: 'app',
                 titolo: 'Swipick',
-                messaggio: t('impostazioni.condividiMessaggio', { url: SWIPICK_URL }),
+                messaggio: t('impostazioni.condividiMessaggio', { url: SWIPICK_URL, instagram: INSTAGRAM_HANDLE }),
               })
             }
           />
+          {/* 11/12: l'account Instagram ha 4 follower; chi usa l'app è il pubblico più facile. */}
+          <Riga label={t('impostazioni.instagram')} onPress={() => Linking.openURL(INSTAGRAM_URL)} />
           <Riga
             label={t('impostazioni.aiuto')}
             onPress={() => Linking.openURL(i18n.language === 'en' ? `${HELP_URL}en/` : HELP_URL)}

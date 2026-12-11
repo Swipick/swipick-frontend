@@ -7,7 +7,7 @@ import CountdownTimer from './CountdownTimer';
 import ProgressBar from './ProgressBar';
 import { MatchCard } from '../../types/game.types';
 import { condividiEMisura } from '../../services/analytics';
-import { SWIPICK_URL } from '../../config/links';
+import { INSTAGRAM_HANDLE, SWIPICK_URL } from '../../config/links';
 import { useTranslation } from 'react-i18next';
 
 const { height: screenHeight } = Dimensions.get('window');
@@ -49,7 +49,7 @@ export default function GameHeader({
       await condividiEMisura({
         punto: 'fine_mazzo',
         titolo: t('gioca.condividiTitolo'),
-        messaggio: t('gioca.condividiMessaggio', { url: SWIPICK_URL }),
+        messaggio: t('gioca.condividiMessaggio', { url: SWIPICK_URL, instagram: INSTAGRAM_HANDLE }),
       });
     } finally {
       setShareLoading(false);

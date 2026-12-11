@@ -148,7 +148,7 @@ export const en: Testi = {
     sfidaAmici: 'Challenge your friends',
     condividiTitolo: 'Swipick - Football predictions',
     condividiMessaggio:
-      "I've made my Swipick predictions for the next football matchday. Can you beat me? {{url}}",
+      "I've made my Swipick predictions for the next football matchday. Can you beat me? {{url}}\nOn Instagram: {{instagram}}",
     giorni: 'days',
     ore: 'hours',
     minuti: 'minutes',
@@ -186,7 +186,7 @@ export const en: Testi = {
     condividi: 'Share result',
     condividiTitolo: 'Matchday {{n}} — Swipick',
     condividiMessaggio:
-      'I got {{percentuale}}% of the matches right on matchday {{n}}.\nWhat about you?\n\n{{url}}',
+      'I got {{percentuale}}% of the matches right on matchday {{n}}.\nWhat about you?\n\n{{url}}\nOn Instagram: {{instagram}}',
     ospiteTitolo: 'Your stats, right here',
     ospiteMessaggio: 'Sign up to predict the matches and track how many results you get right.',
     nessunPronostico: 'No predictions for this matchday',
@@ -412,7 +412,8 @@ export const en: Testi = {
     eliminaAccount: 'Delete account',
     condividi: 'Share Swipick',
     condividiMessaggio:
-      "I'm playing Swipick: Serie A predictions with a swipe, free and with no real money. Let's compete in a league! {{url}}",
+      "I'm playing Swipick: Serie A predictions with a swipe, free and with no real money. Let's compete in a league! {{url}}\nOn Instagram: {{instagram}}",
+    instagram: 'Follow Swipick on Instagram',
     aiuto: 'Help and FAQ',
   },
   metodi: {
