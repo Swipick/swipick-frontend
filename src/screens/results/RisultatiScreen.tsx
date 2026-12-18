@@ -35,6 +35,7 @@ import { PixelPlayerLogo } from '../../components/game/PixelPlayerLogo';
 import { resolveTeamKey } from '../../utils/pixelPlayers';
 import { formatDateRange, getAdjacentWeekLabels } from '../../utils/dateRange';
 import GuestCTA from '../../components/common/GuestCTA';
+import { useSpazioSottoBarra } from '../../components/navigation/BottomNav';
 import { useTranslation } from 'react-i18next';
 
 type RisultatiScreenProps = {
@@ -54,6 +55,7 @@ interface MatchResult {
 
 export default function RisultatiScreen({ mode = 'live' }: RisultatiScreenProps) {
   const { t } = useTranslation();
+  const spazioSotto = useSpazioSottoBarra();
   // Selettore: re-render solo quando cambia user (non loading/error auth)
   const user = useAuthStore((s) => s.user);
   const [selectedWeek, setSelectedWeek] = useState<number | null>(null);
@@ -373,7 +375,10 @@ export default function RisultatiScreen({ mode = 'live' }: RisultatiScreenProps)
 
   return (
     <View style={styles.container}>
-      <ScrollView contentContainerStyle={styles.scrollContainer} stickyHeaderIndices={[0]}>
+      <ScrollView
+        contentContainerStyle={[styles.scrollContainer, { paddingBottom: spazioSotto }]}
+        stickyHeaderIndices={[0]}
+      >
         {/* Sticky Header with Frosted Glass */}
         <View style={styles.stickyHeaderContainer}>
           {/* Week Selector Header with Gradient */}
@@ -784,7 +789,6 @@ const styles = StyleSheet.create({
   },
   scrollContainer: {
     flexGrow: 1,
-    paddingBottom: 100,
   },
   centerContainer: {
     flex: 1,

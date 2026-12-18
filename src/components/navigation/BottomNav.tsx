@@ -8,6 +8,20 @@ import { useTranslation } from 'react-i18next';
 const { height: screenHeight } = Dimensions.get('window');
 const isSmallScreen = screenHeight < 750;
 
+/** Altezza delle schede, senza il margine di sistema sotto (con un po' di scorta). */
+const ALTEZZA_SCHEDE = isSmallScreen ? 56 : 72;
+
+/**
+ * Quanto spazio lasciare in fondo a una schermata che scorre sotto la barra.
+ * La barra è sovrapposta al contenuto e su Android, con i tasti di sistema
+ * (indietro/home/recenti), si alza di quasi 50 punti: un valore fisso lasciava
+ * l'ultimo pulsante del profilo coperto e irraggiungibile.
+ */
+export function useSpazioSottoBarra(): number {
+  const insets = useSafeAreaInsets();
+  return ALTEZZA_SCHEDE + Math.max(insets.bottom, 8) + 16;
+}
+
 interface BottomNavProps {
   currentMode?: 'live' | 'test';
   selectedWeek?: number | null;

@@ -25,6 +25,7 @@ import { useTranslation } from 'react-i18next';
 import GuestCTA from '../../components/common/GuestCTA';
 import { useAuthStore } from '../../store/stores/useAuthStore';
 import { suffissoOrdinale } from '../../i18n';
+import { useSpazioSottoBarra } from '../../components/navigation/BottomNav';
 
 type Props = {
   navigation?: { navigate: (screen: any, params?: any) => void };
@@ -94,6 +95,7 @@ function LeagueRow({ league, onPress }: { league: LeagueSummary; onPress: () => 
 
 export default function LegheScreen({ navigation }: Props) {
   const { t } = useTranslation();
+  const spazioSotto = useSpazioSottoBarra();
   const leagues = useLeaguesStore((s) => s.leagues);
   const loading = useLeaguesStore((s) => s.loading);
   const error = useLeaguesStore((s) => s.error);
@@ -141,7 +143,7 @@ export default function LegheScreen({ navigation }: Props) {
       </GradientHeader>
 
       <ScrollView
-        contentContainerStyle={[leagueStyles.content, styles.scroll]}
+        contentContainerStyle={[leagueStyles.content, { paddingBottom: spazioSotto }]}
         refreshControl={<RefreshControl refreshing={loading} onRefresh={loadLeagues} />}
       >
         <ErrorNote message={error} />
@@ -205,9 +207,6 @@ const styles = StyleSheet.create({
     backgroundColor: 'rgba(255,255,255,0.18)',
     alignItems: 'center',
     justifyContent: 'center',
-  },
-  scroll: {
-    paddingBottom: 110, // la barra in fondo è sovrapposta
   },
   loading: {
     paddingVertical: 48,

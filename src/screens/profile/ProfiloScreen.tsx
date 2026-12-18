@@ -14,6 +14,7 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { Ionicons } from '@expo/vector-icons';
 import { colors, spacing } from '../../theme';
 import { useAuthStore } from '../../store/stores/useAuthStore';
+import { useSpazioSottoBarra } from '../../components/navigation/BottomNav';
 import GuestCTA from '../../components/common/GuestCTA';
 import AvvisoVerificaEmail from '../../components/common/AvvisoVerificaEmail';
 import { profileApi } from '../../services/api/profile';
@@ -40,6 +41,7 @@ export default function ProfiloScreen({ navigation, onLogout }: ProfiloScreenPro
   const { t } = useTranslation();
   // Selettori: re-render solo su cambi effettivi (azioni Zustand sono stabili)
   const user = useAuthStore((s) => s.user);
+  const spazioSotto = useSpazioSottoBarra();
 
   // User info state
   const [userId, setUserId] = useState<string | null>(null);
@@ -174,7 +176,7 @@ export default function ProfiloScreen({ navigation, onLogout }: ProfiloScreenPro
 
   return (
     <View style={styles.container}>
-      <ScrollView contentContainerStyle={styles.scrollContainer}>
+      <ScrollView contentContainerStyle={[styles.scrollContainer, { paddingBottom: spazioSotto }]}>
         {/* Intestazione */}
         <LinearGradient
           colors={['#554099', '#3d2d73']}
@@ -306,7 +308,6 @@ const styles = StyleSheet.create({
   },
   scrollContainer: {
     flexGrow: 1,
-    paddingBottom: 80,
   },
   centerContainer: {
     flex: 1,
